@@ -1,0 +1,28 @@
+package software.ulpgc.katas.infraestructure.adapters;
+
+import io.javalin.http.Context;
+import software.ulpgc.katas.architecture.ports.Input;
+
+public class ContextInput implements Input {
+    private final Context context;
+
+    public ContextInput(Context context) {
+        this.context = context;
+    }
+
+    @Override
+    public Parameter get(String n) {
+        return new Parameter() {
+
+            @Override
+            public String asString() {
+                return context.queryParam("n");
+            }
+
+            @Override
+            public int asInteger() {
+                return Integer.parseInt(asString());
+            }
+        };
+    }
+}
